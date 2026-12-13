@@ -18,9 +18,10 @@ public sealed class WindmillOpenApiClientUtil : IWindmillOpenApiClientUtil
 
     public WindmillOpenApiClientUtil(IWindmillOpenApiHttpClient httpClientProvider)
     {
-        _client = new AsyncSingleton<WindmillOpenApiClient>(async token =>
+        _client = new AsyncSingleton<WindmillOpenApiClient>(httpClientProvider, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientProvider.Get(token).NoSync();
+            var clientProvider = (IWindmillOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
