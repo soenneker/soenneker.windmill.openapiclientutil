@@ -14,6 +14,7 @@ namespace Soenneker.Windmill.OpenApiClientUtil;
 /// <inheritdoc cref="IWindmillOpenApiClientUtil" />
 public sealed class WindmillOpenApiClientUtil : IWindmillOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<WindmillOpenApiClient> _client;
 
     public WindmillOpenApiClientUtil(IWindmillOpenApiHttpClient httpClientProvider)
@@ -23,7 +24,7 @@ public sealed class WindmillOpenApiClientUtil : IWindmillOpenApiClientUtil
             var clientProvider = (IWindmillOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new WindmillOpenApiClient(requestAdapter);
         });
