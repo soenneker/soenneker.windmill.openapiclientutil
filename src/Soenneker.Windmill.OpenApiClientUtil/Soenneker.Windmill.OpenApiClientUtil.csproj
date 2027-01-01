@@ -45,6 +45,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Windmill.HttpClients" Version="11.0.242" />
-        <PackageReference Include="Soenneker.Windmill.OpenApiClient" Version="11.0.176" />
+        <PackageReference Include="Soenneker.Windmill.OpenApiClient" Version="11.0.177" />
     </ItemGroup>
 </Project>
